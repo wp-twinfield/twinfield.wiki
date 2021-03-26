@@ -1,5 +1,7 @@
 ## Hierarchies
 
+### Depth of hierarchy (reporting structure)
+
 ```php
 <?php
 
@@ -11,10 +13,10 @@ $hierarchy = $load_response->get_hierarchy();
 
 $rii = new \RecursiveIteratorIterator( $hierarchy, \RecursiveIteratorIterator::SELF_FIRST );
 
-$deepest = 0;
+$depth = 0;
 
 foreach ( $rii as $key => $value ) {
-	$deepest = \max( $deepest, $rii->getDepth() );
+	$depth = \max( $depth, $rii->getDepth() );
 }
 
 ```
